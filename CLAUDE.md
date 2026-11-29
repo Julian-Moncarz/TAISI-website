@@ -17,6 +17,9 @@ A static site: plain HTML, CSS and JS, with no build step. Vercel serves the fil
 - `_airtable.js`: shared helpers. Files starting with `_` are not routes.
 - All of them need `AIRTABLE_PAT` in the Vercel environment. `tools/setup_airtable.mjs` creates any missing Airtable tables or fields; it's safe to re-run.
 
+## Before deploying
+Run `python tools/stamp.py`. It stamps `?v=<hash>` onto the CSS and JS links, because `vercel.json` lets browsers cache `/assets` and `/images` for a day; a changed file needs a new URL.
+
 ## Local development
 `npm run dev` (or `tools\dev.cmd 4321` on Windows) serves the site and runs `api/` on http://localhost:4321, with no dependencies. Put `AIRTABLE_PAT=...` in a `.env.local`. It is gitignored, and the dev server deliberately ignores any `SMTP_*` keys, so a local server can never send real email.
 
