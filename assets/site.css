@@ -314,6 +314,8 @@ a.event:hover { background: rgba(196, 163, 232, .12); color: var(--body); }
 .eoi[hidden], .eoi-done[hidden], .eoi [data-show-when][hidden] { display: none; }
 .eoi-rest { display: grid; gap: 22px; }
 .eoi-aside { padding: 16px 18px; border-radius: var(--r-sm); background: var(--lilac-wash); font-size: var(--fs-small); color: var(--body); }
+.eoi-redirect { display: grid; gap: 12px; justify-items: start; }
+.eoi-redirect[hidden] { display: none; }
 /* Questions read like the site's titles: the serif, regular weight. Hints and inputs stay in the sans. */
 .eoi-field > label, .eoi legend, .eoi-label { display: block; margin-bottom: 10px; padding: 0; font: 400 var(--fs-h4)/1.35 var(--serif); letter-spacing: -0.005em; color: var(--ink); }
 .eoi-field > label .hint, .eoi legend .hint, .eoi-label .hint { display: block; margin-top: 4px; font: 400 var(--fs-meta)/1.4 var(--sans); letter-spacing: 0; color: var(--muted); }
