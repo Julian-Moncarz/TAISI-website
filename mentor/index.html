@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=5f0d26a7">
+  <link rel="stylesheet" href="/assets/site.css?v=515964fe">
 </head>
 <body>
 <header class="site-header">
@@ -60,15 +60,28 @@
                 <label for="f-email">Email<span class="req" aria-hidden="true">*</span></label>
                 <input class="field" id="f-email" name="email" type="email" required autocomplete="email">
               </div>
-              <div class="eoi-field">
-                <label for="f-linkedin">LinkedIn<span class="req" aria-hidden="true">*</span></label>
-                <input class="field" id="f-linkedin" name="linkedin" type="text" required inputmode="url" placeholder="https://linkedin.com/in/...">
+              <div class="eoi-field" data-repeat data-max="2">
+                <label for="f-link">LinkedIn, personal site or CV<span class="req" aria-hidden="true">*</span></label>
+                <div class="eoi-rows" data-rows>
+                  <div class="eoi-row-inline" data-row>
+                    <input class="field" id="f-link" name="links[]" type="text" inputmode="url" placeholder="https://..." required>
+                    <button type="button" class="eoi-remove" data-remove hidden>Remove</button>
+                  </div>
+                </div>
+                <template>
+                  <div class="eoi-row-inline" data-row>
+                    <label class="sr" for="f-link2">Second link</label>
+                    <input class="field" id="f-link2" name="links[]" type="text" inputmode="url" placeholder="https://... (optional)">
+                    <button type="button" class="eoi-remove" data-remove hidden>Remove</button>
+                  </div>
+                </template>
+                <button type="button" class="eoi-add" data-add><span aria-hidden="true">+</span> Add another link</button>
               </div>
               <fieldset class="eoi-field">
-                <legend>Where would you mentor from?<span class="req" aria-hidden="true">*</span> <span class="hint">In-person meetings are at Trajectory Labs. We&rsquo;re open to online mentors as well.</span></legend>
+                <legend>Where are you based?<span class="req" aria-hidden="true">*</span> <span class="hint">In-person meetings are at Trajectory Labs. We&rsquo;re open to online mentors as well.</span></legend>
                 <div class="choices">
-                  <label class="choice"><input type="radio" name="location" value="In person in Toronto" id="f-location" required> In person in Toronto</label>
-                  <label class="choice"><input type="radio" name="location" value="Online"> Online</label>
+                  <label class="choice"><input type="radio" name="location" value="Toronto" id="f-location" required> Toronto</label>
+                  <label class="choice"><input type="radio" name="location" value="Outside Toronto (online)"> Outside Toronto (online)</label>
                 </div>
               </fieldset>
             </section>
