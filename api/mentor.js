@@ -4,8 +4,9 @@ import { checkBasics, createRecord, str, MAX_LONG, S27, TABLES } from "./_airtab
 
 // Airtable field names. Keep in step with the mentor spec in tools/setup_airtable.mjs.
 export const F = {
-  linkedin: "LinkedIn",
-  location: "Mentor from",
+  link: "Link",
+  link2: "Second link",
+  location: "Based in",
   background: "AI safety background",
   research: "Previous research",
   ideas: "Project ideas",
@@ -14,7 +15,7 @@ export const F = {
   projects: "Number of projects",
   mentees: "Mentees per project",
 };
-export const LOCATIONS = ["In person in Toronto", "Online"];
+export const LOCATIONS = ["Toronto", "Outside Toronto (online)"];
 
 const whole = (v) => (/^\d{1,3}$/.test(String(v ?? "").trim()) ? Number(v) : NaN);
 const url = (s) => (s && !/^https?:\/\//i.test(s) ? "https://" + s : s);
@@ -24,10 +25,11 @@ export default async function handler(req, res) {
   const b = req.body;
   const bad = (error) => res.status(400).json({ error });
 
-  const linkedin = str(b.linkedin, 500), location = str(b.location);
+  const links = (Array.isArray(b.links) ? b.links : []).map((x) => str(x, 500)).filter(Boolean).slice(0, 2);
+  const location = str(b.location);
   const background = str(b.background, MAX_LONG), research = str(b.research, MAX_LONG);
-  if (!linkedin) return bad("LinkedIn is required");
-  if (!LOCATIONS.includes(location)) return bad("Please answer: Where would you mentor from?");
+  if (!links.length) return bad("LinkedIn, personal site or CV is required");
+  if (!LOCATIONS.includes(location)) return bad("Please answer: Where are you based?");
   if (!background) return bad("Your background in AI safety is required");
   if (!research) return bad("Links to your previous research is required");
 
@@ -38,7 +40,8 @@ export default async function handler(req, res) {
   return createRecord(res, TABLES.mentor, {
     Name: str(b.name),
     Email: str(b.email),
-    [F.linkedin]: url(linkedin),
+    [F.link]: url(links[0]),
+    [F.link2]: url(links[1] || ""),
     [F.location]: location,
     [F.background]: background,
     [F.research]: research,

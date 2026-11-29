@@ -33,7 +33,7 @@ const SPECS = [
     fields: [text("Name"), { name: "Email", type: "email" }, text("Year"), ...Object.values(QUESTIONS).map(long),
       { name: "Status", type: "singleSelect", options: choices(["New", "Interviewing", "Accepted", "Declined"]) }, ...COMMON_END] },
   { name: TABLES.mentor, description: "Mentor expressions of interest from taisi.ca/mentor (api/mentor.js).",
-    fields: [text("Name"), { name: "Email", type: "email" }, { name: MF.linkedin, type: "url" },
+    fields: [text("Name"), { name: "Email", type: "email" }, { name: MF.link, type: "url" }, { name: MF.link2, type: "url" },
       { name: MF.location, type: "singleSelect", options: choices(LOCATIONS) },
       long(MF.background), long(MF.research), long(MF.ideas),
       whole(MF.hours), whole(MF.hoursMax), whole(MF.projects), whole(MF.mentees),
