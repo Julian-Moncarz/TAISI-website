@@ -1,9 +1,16 @@
 // Shared by the form functions in api/. Files starting with "_" are helpers, not routes (Vercel skips
 // them, and tools/dev.mjs refuses them too).
 //
-// Every form writes to the F26 Intro base. The tables and fields are created by
-// tools/setup_airtable.mjs; run it once with AIRTABLE_PAT set if a form says a field is missing.
-export const BASE_ID = "app16GwTflH97nQy5";
+export const BASE_ID = "app16GwTflH97nQy5";   // F26 Intro: earlier signups only (before 2026-11-29)
+
+// Program forms write to the S27 base, one table per form. tools/setup_airtable.mjs creates them.
+export const S27 = "appdEy9YwqsiRaEe8";
+export const TABLES = {
+  fellowship: "Intro Fellowship Interest",
+  mentorship: "Research Mentorship Interest",
+  membership: "Membership Applications",
+  mentor: "Mentor Applications",
+};
 
 export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;   // same check the browser runs
 export const MAX = 200;
