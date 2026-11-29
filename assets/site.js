@@ -214,9 +214,12 @@
     // Follow-up questions, keyed to a radio answer as "field=value":
     //   data-show-when      the block shows only for that answer; while hidden its fields are disabled, so they aren't sent
     //   data-required-when  the field is required only for that answer (its [data-req-mark] * shows then)
+    // "field=value" matches that answer; "field!=value" matches anything else, including no answer yet.
     var matches = function (rule) {
-      var parts = rule.split("="), picked = form.querySelector('[name="' + parts[0] + '"]:checked');
-      return !!picked && picked.value === parts.slice(1).join("=");
+      var not = rule.indexOf("!=") > -1, parts = rule.split(not ? "!=" : "=");
+      var picked = form.querySelector('[name="' + parts[0] + '"]:checked');
+      var is = !!picked && picked.value === parts.slice(1).join("=");
+      return not ? !is : is;
     };
     var shown = form.querySelectorAll("[data-show-when]"), conditional = form.querySelectorAll("[data-required-when]");
     var syncRequired = function () {

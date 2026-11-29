@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=f18db198">
+  <link rel="stylesheet" href="/assets/site.css?v=c1188410">
 </head>
 <body>
 <header class="site-header">
@@ -52,39 +52,41 @@
                 <label class="choice"><input type="radio" name="role" value="Mentor"> I want to mentor</label>
               </div>
             </fieldset>
-            <div class="eoi-field" data-show-when="role=Mentor" hidden>
-              <label for="f-work">What have you worked on? <span class="hint">Briefly.</span></label>
-              <textarea class="field" id="f-work" name="work" rows="4" data-required-when="role=Mentor"></textarea>
+            <div class="eoi-aside eoi-redirect" data-show-when="role=Mentor" hidden>
+              <p>Mentors apply through our mentor application. It asks about your research and the projects you&rsquo;d like to supervise.</p>
+              <a class="btn btn-outline btn-sm" href="/mentor?from=mentorship-interest">Apply to be a mentor</a>
             </div>
-            <div class="eoi-field">
-              <label for="f-name">Name</label>
-              <input class="field" id="f-name" name="name" type="text" required autocomplete="name">
-            </div>
-            <div class="eoi-field">
-              <label for="f-email">Email</label>
-              <input class="field" id="f-email" name="email" type="email" required autocomplete="email">
-            </div>
-            <div class="eoi-field">
-              <label for="f-affiliation">School or workplace <span class="hint">Optional.</span></label>
-              <input class="field" id="f-affiliation" name="affiliation" type="text" autocomplete="organization">
-            </div>
-            <div class="eoi-field">
-              <label for="f-year">Year of study <span class="hint">Optional, if you are a student.</span></label>
-              <input class="field" id="f-year" name="year" type="text">
-            </div>
-            <fieldset class="eoi-field">
-              <legend>Research area <span class="hint">Optional.</span></legend>
-              <div class="choices">
-                <label class="choice"><input type="checkbox" name="areas" value="Technical AI safety" id="f-areas"> Technical AI safety</label>
-                <label class="choice"><input type="checkbox" name="areas" value="Governance"> Governance</label>
-                <label class="choice"><input type="checkbox" name="areas" value="Philosophy"> Philosophy</label>
+            <div class="eoi-rest" data-show-when="role!=Mentor">
+              <div class="eoi-field">
+                <label for="f-name">Name</label>
+                <input class="field" id="f-name" name="name" type="text" required autocomplete="name">
               </div>
-            </fieldset>
-            <div class="eoi-hp" aria-hidden="true">
-              <label for="f-company">Company</label>
-              <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+              <div class="eoi-field">
+                <label for="f-email">Email</label>
+                <input class="field" id="f-email" name="email" type="email" required autocomplete="email">
+              </div>
+              <div class="eoi-field">
+                <label for="f-affiliation">School or workplace <span class="hint">Optional.</span></label>
+                <input class="field" id="f-affiliation" name="affiliation" type="text" autocomplete="organization">
+              </div>
+              <div class="eoi-field">
+                <label for="f-year">Year of study <span class="hint">Optional, if you are a student.</span></label>
+                <input class="field" id="f-year" name="year" type="text">
+              </div>
+              <fieldset class="eoi-field">
+                <legend>Research area <span class="hint">Optional.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="checkbox" name="areas" value="Technical AI safety" id="f-areas"> Technical AI safety</label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Governance"> Governance</label>
+                  <label class="choice"><input type="checkbox" name="areas" value="Philosophy"> Philosophy</label>
+                </div>
+              </fieldset>
+              <div class="eoi-hp" aria-hidden="true">
+                <label for="f-company">Company</label>
+                <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div><button class="btn btn-solid" type="submit">Express interest</button></div>
             </div>
-            <div><button class="btn btn-solid" type="submit">Express interest</button></div>
             <p class="eoi-error" role="alert"></p>
           </form>
           <div class="eoi-done" hidden>
@@ -116,6 +118,6 @@
     <div class="foot-legal"><span>&copy; 2026 Toronto AI Safety Initiative</span><span>University of Toronto</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=5ff4f0ac"></script>
+<script src="/assets/site.js?v=a6eee46b"></script>
 </body>
 </html>
