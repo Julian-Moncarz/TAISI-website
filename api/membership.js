@@ -1,9 +1,8 @@
-// POST /api/membership -> one row in the "Membership Applications" table of the F26 Intro base
+// POST /api/membership -> one row in the "Membership Applications" table of the S27 base
 // (created by tools/setup_airtable.mjs). Used by /membership. Membership is for U of T students; the page
 // says so and points everyone else to the execs.
-import { checkBasics, createRecord, str, MAX_LONG } from "./_airtable.js";
+import { checkBasics, createRecord, str, MAX_LONG, S27, TABLES } from "./_airtable.js";
 
-const TABLE = "Membership Applications";
 
 // Form field -> Airtable field. The Airtable names are the questions as asked on the form.
 // Keep in step with membership/index.html and MEMBERSHIP in tools/setup_airtable.mjs.
@@ -24,5 +23,5 @@ export default async function handler(req, res) {
     if (!fields[field]) return res.status(400).json({ error: `Please answer: ${field}` });
   }
   Object.assign(fields, { Source: str(b.source), Status: "New", "Submission time": new Date().toISOString() });
-  return createRecord(res, TABLE, fields, "membership");
+  return createRecord(res, TABLES.membership, fields, "membership", S27);
 }

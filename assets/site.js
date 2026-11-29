@@ -188,7 +188,17 @@
     });
   });
 
-  // ---- forms that write to Airtable (/interest, /interest/mentorship, /membership) ----------
+  // ---- watercolour previews: drop the blurred stand-in once a painting has drawn (see site.css) ----
+  var PAINT = /\/assets\/(hero|wash-[\w-]+)\.svg$/;
+  var painted = function (img) { requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add("is-painted"); }); }); };
+  document.addEventListener("load", function (e) {
+    var t = e.target; if (t.tagName === "IMG" && PAINT.test(t.getAttribute("src") || "")) painted(t);
+  }, true);
+  document.querySelectorAll("img").forEach(function (img) {
+    if (img.complete && img.naturalWidth && PAINT.test(img.getAttribute("src") || "")) painted(img);
+  });
+
+  // ---- forms that write to Airtable (/interest, /interest/mentorship, /interest/professionals, /membership, /mentor) --
   // <form data-form="/api/<name>">: every named field is sent as JSON (checkbox groups as arrays),
   // plus `source` from ?from= so each button's signups can be told apart. Hidden inputs carry
   // fixed values such as the program. The API repeats every check, so the two cannot disagree.
@@ -223,6 +233,38 @@
     };
     if (shown.length || conditional.length) { form.addEventListener("change", syncRequired); syncRequired(); }
 
+    // Repeatable groups: <div data-repeat> holds the rows, a <template> with one row, and a [data-add] button.
+    // Added rows get fresh ids and a [data-remove] button; fields named "x[]" are sent as lists, in row order.
+    var uid = 0;
+    form.querySelectorAll("[data-repeat]").forEach(function (box) {
+      var tpl = box.querySelector("template"), rows = box.querySelector("[data-rows]"), max = +box.dataset.max || 10;
+      var addBtn = box.querySelector("[data-add]");
+      var sync = function () {
+        var n = rows.children.length;
+        addBtn.hidden = n >= max;
+        Array.prototype.forEach.call(rows.children, function (row, i) {
+          var num = row.querySelector("[data-num]"); if (num) num.textContent = i + 1;
+        });
+      };
+      addBtn.addEventListener("click", function () {
+        var row = tpl.content.firstElementChild.cloneNode(true);
+        uid++;
+        row.querySelectorAll("[id]").forEach(function (el) {
+          var old = el.id, id = old + "-" + uid;
+          var lab = row.querySelector('label[for="' + old + '"]'); if (lab) lab.htmlFor = id;
+          el.id = id;
+        });
+        row.querySelector("[data-remove]").hidden = false;
+        rows.appendChild(row); sync();
+        var first = row.querySelector("input, textarea"); if (first) first.focus();
+      });
+      rows.addEventListener("click", function (e) {
+        var rm = e.target.closest("[data-remove]"); if (!rm) return;
+        rm.closest("[data-row]").remove(); sync();
+      });
+      sync();
+    });
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       err.textContent = "";
@@ -231,10 +273,15 @@
         if (!el.name || el.disabled) return;
         if (el.type === "checkbox") { (payload[el.name] = payload[el.name] || []); if (el.checked) payload[el.name].push(el.value); }
         else if (el.type === "radio") { if (el.checked) payload[el.name] = el.value; else if (!(el.name in payload)) payload[el.name] = ""; }
+        else if (/\[\]$/.test(el.name)) { var k = el.name.slice(0, -2); (payload[k] = payload[k] || []).push(el.value.trim()); }
         else payload[el.name] = el.value.trim();
       });
       // Required fields, in page order; a radio group counts once.
-      var missing = Array.prototype.find.call(form.querySelectorAll("[required]"), function (el) { return !payload[el.name]; });
+      var missing = Array.prototype.find.call(form.querySelectorAll("[required]"), function (el) {
+        if (el.disabled) return false;
+        if (el.type === "radio") return !form.querySelector('[name="' + el.name + '"]:checked');
+        return !el.value.trim();
+      });
       if (missing) {
         var lab = form.querySelector('label[for="' + missing.id + '"]');
         var legend = !lab && missing.closest("fieldset") && missing.closest("fieldset").querySelector("legend");
@@ -242,6 +289,15 @@
         return fail(text && !/\?$/.test(text) ? text + " is required" : "Please answer: " + (text || "this question"), missing);
       }
       if (payload.email !== undefined && !EMAIL_RE.test(payload.email)) return fail("Enter a valid email address so we can reach you.", form.elements.email);
+      // data-not-below="other": a "most you could do" number can't be under its "preferred" number.
+      var under = Array.prototype.find.call(form.querySelectorAll("[data-not-below]"), function (el) {
+        var other = form.elements[el.dataset.notBelow];
+        return other && el.value !== "" && other.value !== "" && +el.value < +other.value;
+      });
+      if (under) {
+        var a = form.querySelector('label[for="' + under.id + '"]'), b = form.querySelector('label[for="' + form.elements[under.dataset.notBelow].id + '"]');
+        return fail((a ? a.firstChild.textContent.trim() : "The maximum") + " can't be less than " + (b ? b.firstChild.textContent.trim().toLowerCase() : "the preferred amount") + ".", under);
+      }
 
       button.disabled = true;
       button.textContent = "Sending...";
