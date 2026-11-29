@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apply to be a mentor | Toronto AI Safety Initiative</title>
-  <meta name="description" content="Mentor a TAISI research project in technical AI safety, governance or philosophy.">
+  <title>Mentor with TAISI | Toronto AI Safety Initiative</title>
+  <meta name="description" content="Express interest in mentoring a TAISI research project. Weekly meetings, 1,000 to 1,500 CAD per semester.">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=c1188410">
+  <link rel="stylesheet" href="/assets/site.css?v=5f0d26a7">
 </head>
 <body>
 <header class="site-header">
@@ -35,9 +35,14 @@
   <section class="section form-section">
     <div class="wrap form-layout">
       <div class="form-intro">
-        <h1>Apply to be a mentor</h1>
-        <p class="lead">Mentor U&nbsp;of&nbsp;T students on a research project in technical AI safety, governance or philosophy.</p>
-        <p class="lead">We review applications on a rolling basis and will reach out to set up a short interview.</p>
+        <h1>Mentor with TAISI</h1>
+        <p class="lead">Mentor U&nbsp;of&nbsp;T students on a research project in technical AI safety, governance or philosophy. The goal is for mentees to develop strong research skills and taste. We care deeply about value alignment and AI safety context.</p>
+        <ul class="form-facts">
+          <li>Meet with your mentees once a week, for 1&ndash;2 hours.</li>
+          <li>In-person meetings are at Trajectory Labs. We&rsquo;re open to online mentors as well.</li>
+          <li>Mentors are paid 1,000&ndash;1,500 CAD per semester, not including compute.</li>
+        </ul>
+        <p class="form-note">This is an expression of interest. We&rsquo;ll reach out privately if we think you might be a good fit.</p>
       </div>
       <div class="form-stage">
         <img class="form-wash" src="/assets/wash-portrait-rose.svg" alt="">
@@ -56,109 +61,66 @@
                 <input class="field" id="f-email" name="email" type="email" required autocomplete="email">
               </div>
               <div class="eoi-field">
-                <label for="f-role">Current role and organization<span class="req" aria-hidden="true">*</span></label>
-                <input class="field" id="f-role" name="role" type="text" required autocomplete="organization-title">
+                <label for="f-linkedin">LinkedIn<span class="req" aria-hidden="true">*</span></label>
+                <input class="field" id="f-linkedin" name="linkedin" type="text" required inputmode="url" placeholder="https://linkedin.com/in/...">
               </div>
-              <div class="eoi-field">
-                <label for="f-link">LinkedIn or personal website <span class="hint">Optional.</span></label>
-                <input class="field" id="f-link" name="link" type="text" inputmode="url" placeholder="https://...">
-              </div>
+              <fieldset class="eoi-field">
+                <legend>Where would you mentor from?<span class="req" aria-hidden="true">*</span> <span class="hint">In-person meetings are at Trajectory Labs. We&rsquo;re open to online mentors as well.</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="location" value="In person in Toronto" id="f-location" required> In person in Toronto</label>
+                  <label class="choice"><input type="radio" name="location" value="Online"> Online</label>
+                </div>
+              </fieldset>
             </section>
             <section class="eoi-section">
-              <h2>Your view of AI safety</h2>
+              <h2>Your research</h2>
               <div class="eoi-field">
-                <label for="f-risks">Which risks from AI concern you most?<span class="req" aria-hidden="true">*</span> <span class="hint">Rank them, and say briefly why.</span></label>
-                <textarea class="field" id="f-risks" name="risks" rows="5" required></textarea>
-              </div>
-              <div class="eoi-field">
-                <label for="f-background">Your background in AI safety<span class="req" aria-hidden="true">*</span> <span class="hint">Research, work, programs or reading that got you here.</span></label>
+                <label for="f-background">Your background in AI safety<span class="req" aria-hidden="true">*</span></label>
                 <textarea class="field" id="f-background" name="background" rows="5" required></textarea>
               </div>
-              <div class="eoi-field" data-repeat data-max="8">
-                <p class="eoi-label">Research outputs<span class="req" aria-hidden="true">*</span> <span class="hint">Papers, posts, code or anything else you&rsquo;ve made: a link and a sentence or two on each.</span></p>
-                <div class="eoi-rows" data-rows>
-                  <div class="eoi-row" data-row>
-                    <div class="eoi-row-head"><span class="eoi-row-num">Output <span data-num>1</span></span><button type="button" class="eoi-remove" data-remove hidden>Remove</button></div>
-                    <label class="sr" for="f-output_link">Output link</label>
-                    <input class="field" id="f-output_link" name="output_link[]" type="text" inputmode="url" placeholder="https://..." required>
-                    <label class="sr" for="f-output_desc">Output description</label>
-                    <textarea class="field" id="f-output_desc" name="output_desc[]" rows="2" placeholder="What it is and what you did" required></textarea>
-                  </div>
-                </div>
-                <template>
-                  <div class="eoi-row" data-row>
-                    <div class="eoi-row-head"><span class="eoi-row-num">Output <span data-num></span></span><button type="button" class="eoi-remove" data-remove hidden>Remove</button></div>
-                    <label class="sr" for="f-output_link">Output link</label>
-                    <input class="field" id="f-output_link" name="output_link[]" type="text" inputmode="url" placeholder="https://..." required>
-                    <label class="sr" for="f-output_desc">Output description</label>
-                    <textarea class="field" id="f-output_desc" name="output_desc[]" rows="2" placeholder="What it is and what you did" required></textarea>
-                  </div>
-                </template>
-                <button type="button" class="eoi-add" data-add><span aria-hidden="true">+</span> Add another output</button>
+              <div class="eoi-field">
+                <label for="f-research">Links to your previous research<span class="req" aria-hidden="true">*</span> <span class="hint">Papers, posts or repos, one per line.</span></label>
+                <textarea class="field" id="f-research" name="research" rows="3" required></textarea>
+              </div>
+              <div class="eoi-field">
+                <label for="f-ideas">Project ideas <span class="hint">If you have any. A brief description is plenty.</span></label>
+                <textarea class="field" id="f-ideas" name="ideas" rows="4"></textarea>
               </div>
             </section>
             <section class="eoi-section">
               <h2>Time and capacity</h2>
+              <p class="eoi-label">Hours per week</p>
               <div class="eoi-pair">
                 <div class="eoi-field">
-                  <label for="f-hours">Hours per week you&rsquo;d like to spend<span class="req" aria-hidden="true">*</span></label>
-                  <input class="field" id="f-hours" name="hours" type="number" inputmode="numeric" min="1" step="1" required>
+                  <label for="f-hours">Preferred<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field" id="f-hours" name="hours" type="number" required inputmode="numeric" min="1" step="1">
                 </div>
                 <div class="eoi-field">
-                  <label for="f-hours-max">Most hours per week you could spend<span class="req" aria-hidden="true">*</span></label>
-                  <input class="field" id="f-hours-max" name="hours_max" type="number" inputmode="numeric" min="1" step="1" required data-not-below="hours">
+                  <label for="f-hours-max">Maximum<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field" id="f-hours-max" name="hours_max" type="number" required inputmode="numeric" min="1" step="1" data-not-below="hours">
                 </div>
-              </div>
-              <div class="eoi-field">
-                <label for="f-projects">Number of projects you&rsquo;d be open to mentoring<span class="req" aria-hidden="true">*</span></label>
-                <input class="field" id="f-projects" name="projects" type="number" inputmode="numeric" min="1" step="1" required>
               </div>
               <div class="eoi-pair">
                 <div class="eoi-field">
-                  <label for="f-mentees">Mentees per project you&rsquo;d prefer<span class="req" aria-hidden="true">*</span></label>
-                  <input class="field" id="f-mentees" name="mentees" type="number" inputmode="numeric" min="1" step="1" required>
+                  <label for="f-projects">Number of projects<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field" id="f-projects" name="projects" type="number" required inputmode="numeric" min="1" step="1">
                 </div>
                 <div class="eoi-field">
-                  <label for="f-mentees-max">Most mentees per project you could take<span class="req" aria-hidden="true">*</span></label>
-                  <input class="field" id="f-mentees-max" name="mentees_max" type="number" inputmode="numeric" min="1" step="1" required data-not-below="mentees">
+                  <label for="f-mentees">Mentees per project<span class="req" aria-hidden="true">*</span></label>
+                  <input class="field" id="f-mentees" name="mentees" type="number" required inputmode="numeric" min="1" step="1">
                 </div>
-              </div>
-            </section>
-            <section class="eoi-section">
-              <h2>Project ideas</h2>
-              <div class="eoi-field" data-repeat data-max="6">
-                <p class="eoi-label">Project ideas<span class="req" aria-hidden="true">*</span> <span class="hint">A brief outline is plenty. We&rsquo;ll talk through the details in an interview.</span></p>
-                <div class="eoi-rows" data-rows>
-                  <div class="eoi-row" data-row>
-                    <div class="eoi-row-head"><span class="eoi-row-num">Project <span data-num>1</span></span><button type="button" class="eoi-remove" data-remove hidden>Remove</button></div>
-                    <label class="sr" for="f-project_title">Project title</label>
-                    <input class="field" id="f-project_title" name="project_title[]" type="text" placeholder="Working title" required>
-                    <label class="sr" for="f-project_desc">Project outline</label>
-                    <textarea class="field" id="f-project_desc" name="project_desc[]" rows="4" placeholder="The question, a rough plan, and what a mentee would do" required></textarea>
-                  </div>
-                </div>
-                <template>
-                  <div class="eoi-row" data-row>
-                    <div class="eoi-row-head"><span class="eoi-row-num">Project <span data-num></span></span><button type="button" class="eoi-remove" data-remove hidden>Remove</button></div>
-                    <label class="sr" for="f-project_title">Project title</label>
-                    <input class="field" id="f-project_title" name="project_title[]" type="text" placeholder="Working title" required>
-                    <label class="sr" for="f-project_desc">Project outline</label>
-                    <textarea class="field" id="f-project_desc" name="project_desc[]" rows="4" placeholder="The question, a rough plan, and what a mentee would do" required></textarea>
-                  </div>
-                </template>
-                <button type="button" class="eoi-add" data-add><span aria-hidden="true">+</span> Add another project</button>
               </div>
             </section>
             <div class="eoi-hp" aria-hidden="true">
               <label for="f-company">Company</label>
               <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <div><button class="btn btn-solid" type="submit">Submit application</button></div>
+            <div><button class="btn btn-solid" type="submit">Express interest</button></div>
             <p class="eoi-error" role="alert"></p>
           </form>
           <div class="eoi-done" hidden>
-            <h2>Application received.</h2>
-            <p>Thank you. We will reply to <span data-email></span> to set up an interview.</p>
+            <h2>Thanks for your interest.</h2>
+            <p>We&rsquo;ll reach out privately to <span data-email></span> if we think you might be a good fit.</p>
           </div>
         </div>
       </div>

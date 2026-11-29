@@ -9,7 +9,7 @@ export const TABLES = {
   fellowship: "Intro Fellowship Interest",
   mentorship: "Research Mentorship Interest",
   membership: "Membership Applications",
-  mentor: "Mentor Applications",
+  mentor: "Mentor Interest",
 };
 
 export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;   // same check the browser runs

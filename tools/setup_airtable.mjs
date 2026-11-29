@@ -5,14 +5,14 @@
 // Needs AIRTABLE_PAT with schema.bases:read/write on the S27 base, from the environment or .env.local.
 //
 // Since 2026-11-29 the program forms write to the S27 base, one table per form (see api/_airtable.js TABLES).
-// The F26 Intro base's "Expression of Interest", "Membership Applications" and "Mentor Applications" tables
-// keep what was submitted before then. The working-professionals form still writes to the Summer Intensives
+// The F26 Intro base's "Expression of Interest" and "Membership Applications" tables keep what was
+// submitted before then. S27's "Mentor Applications" table (from the first, longer mentor form) is unused and empty. The working-professionals form still writes to the Summer Intensives
 // base, and the mailing list to its own base.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { S27, TABLES } from "../api/_airtable.js";
 import { QUESTIONS } from "../api/membership.js";
-import { F as MF } from "../api/mentor.js";
+import { F as MF, LOCATIONS } from "../api/mentor.js";
 
 const DRY = process.argv.includes("--dry-run");
 const choices = (names) => ({ choices: names.map((name) => ({ name })) });
@@ -32,11 +32,12 @@ const SPECS = [
   { name: TABLES.membership, description: "Membership applications from taisi.ca/membership (api/membership.js). U of T students only.",
     fields: [text("Name"), { name: "Email", type: "email" }, text("Year"), ...Object.values(QUESTIONS).map(long),
       { name: "Status", type: "singleSelect", options: choices(["New", "Interviewing", "Accepted", "Declined"]) }, ...COMMON_END] },
-  { name: TABLES.mentor, description: "Mentor applications from taisi.ca/mentor (api/mentor.js).",
-    fields: [text("Name"), { name: "Email", type: "email" }, text(MF.role), { name: MF.link, type: "url" },
-      long(MF.risks), long(MF.background), long(MF.outputs),
-      whole(MF.hours), whole(MF.hoursMax), whole(MF.projects), whole(MF.mentees), whole(MF.menteesMax), long(MF.ideas),
-      { name: "Status", type: "singleSelect", options: choices(["New", "Interviewing", "Accepted", "Declined"]) }, ...COMMON_END] },
+  { name: TABLES.mentor, description: "Mentor expressions of interest from taisi.ca/mentor (api/mentor.js).",
+    fields: [text("Name"), { name: "Email", type: "email" }, { name: MF.linkedin, type: "url" },
+      { name: MF.location, type: "singleSelect", options: choices(LOCATIONS) },
+      long(MF.background), long(MF.research), long(MF.ideas),
+      whole(MF.hours), whole(MF.hoursMax), whole(MF.projects), whole(MF.mentees),
+      { name: "Status", type: "singleSelect", options: choices(["New", "Contacted", "Interviewing", "Accepted", "Declined"]) }, ...COMMON_END] },
 ];
 
 async function token() {

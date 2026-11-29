@@ -295,6 +295,10 @@ a.event:hover { background: rgba(196, 163, 232, .12); color: var(--body); }
 .form-intro::before { content: ""; position: absolute; z-index: -1; left: -22%; top: -55%; width: 110%; height: 220%; background: url("/assets/wash-portrait-lilac.svg") center / contain no-repeat; opacity: .6; pointer-events: none; }
 .form-intro h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.018em; }
 .form-intro .lead { margin-top: 20px; }
+.form-facts { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: var(--fs-small); color: var(--body); max-width: 34em; }
+.form-facts li { position: relative; padding-left: 20px; }
+.form-facts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--lilac); }
+.form-note { margin-top: 20px; font-size: var(--fs-small); color: var(--muted); max-width: 34em; }
 .form-meta { margin-top: 20px; font-size: var(--fs-meta); font-weight: 500; color: var(--purple); }
 .form-stage { position: relative; }
 /* Two blooms behind the card, top-left and bottom-right. They use the round portrait washes, whose paint stays
