@@ -402,7 +402,8 @@ textarea.field { display: block; min-height: 120px; padding: 12px 14px; line-hei
 }
 @media (max-width: 760px) {
   /* One column, in reading order (--o), instead of the three stacks. */
-  .progs { display: flex; flex-direction: column; gap: 32px; padding-bottom: 0; }
+  /* stretch: the photos have no content width (absolute img), so with align-items: start they shrink to 0 x 0 and leave a double gap. */
+  .progs { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-bottom: 0; }
   .progs-col { display: contents; }
   .progs-col > * { order: var(--o); }
 }
